@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연제구 AI실무역량강화 및 시민활동가 양성과정</title>
+<meta name="description" content="AI 기초과정을 마친 연제구민을 위한 중·고급 심화교육, 자격증, 학습동아리·재능기부 단계별 과정">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  /* Notion DESIGN.md (getdesign.md) 기반 — 따뜻한 종이색 바탕 + 파란색 포인트 1개 */
+  :root {
+    --primary: #0075de; --primary-active: #005bab; --indigo: #213183;
+    --canvas: #ffffff; --canvas-soft: #f6f5f4; --surface: #ffffff;
+    --ink: rgba(0,0,0,.95); --ink-2: #31302e; --ink-muted: #615d59; --ink-faint: #a39e98;
+    --hairline: #e6e6e6; --field: #dddddd;
+    --sky: #62aef0; --purple: #d6b6f6; --orange: #dd5b00; --teal: #2a9d99; --green: #1aae39; --pink: #ff64c8;
+    --shadow-1: rgba(0,0,0,.01) 0 .175px 1.041px, rgba(0,0,0,.02) 0 .8px 2.925px, rgba(0,0,0,.027) 0 2.025px 7.847px, rgba(0,0,0,.04) 0 4px 18px;
+    --r-xs: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--canvas-soft); color: var(--ink);
+    font-family: Inter, "Pretendard Variable", Pretendard, -apple-system, system-ui, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 17px; line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--primary); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* 상단 메뉴 */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--hairline); backdrop-filter: saturate(1.4) blur(6px); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; letter-spacing: -.3px; display: flex; align-items: center; gap: 8px; }
+  .logo i { width: 28px; height: 28px; border-radius: 8px; background: var(--indigo); color: #fff; font-style: normal; font-size: 13px; display: grid; place-items: center; }
+  .menu { display: flex; gap: 4px; align-items: center; }
+  .menu a { color: var(--ink-2); text-decoration: none; font-size: 15px; padding: 8px 12px; border-radius: 5px; }
+  .menu a:hover { background: rgba(0,0,0,.04); }
+  .menu .cta { background: var(--primary); color: #fff; border-radius: 9999px; padding: 8px 18px; font-weight: 500; margin-left: 6px; }
+  .menu .cta:hover { background: var(--primary-active); }
+  .burger { display: none; background: none; border: 1px solid var(--hairline); border-radius: 8px; width: 44px; height: 44px; font-size: 20px; cursor: pointer; }
+
+  /* 히어로 (남색 띠는 한 번만) */
+  .hero { background: var(--indigo); color: #fff; padding: 72px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .badge { display: inline-block; background: #fff; color: var(--primary); font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 9999px; letter-spacing: .1px; }
+  .hero h1 { font-size: 50px; line-height: 1.15; letter-spacing: -1.6px; font-weight: 700; margin: 18px 0 18px; }
+  .hero p.lead { font-size: 19px; color: rgba(255,255,255,.86); margin: 0 0 30px; max-width: 34em; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 9999px; font-size: 17px; font-weight: 500; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; transition: transform .08s; }
+  .btn:active { transform: scale(.96); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-active); }
+  .btn-secondary { background: #fff; color: var(--ink); box-shadow: var(--shadow-1); }
+  .hero-img { position: relative; }
+  .hero-img img { border-radius: var(--r-xl); aspect-ratio: 4/3.2; object-fit: cover; width: 100%; }
+  .hero-chip { position: absolute; left: -18px; bottom: 22px; background: #fff; color: var(--ink); border-radius: var(--r-lg); padding: 12px 16px; box-shadow: var(--shadow-1); font-size: 15px; display: flex; gap: 10px; align-items: center; }
+  .hero-chip b { font-size: 22px; color: var(--primary); }
+  .facts { display: flex; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+  .facts div { font-size: 14px; color: rgba(255,255,255,.75); }
+  .facts strong { display: block; font-size: 24px; color: #fff; letter-spacing: -.5px; }
+
+  /* 공통 섹션 */
+  section { padding: 88px 0; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--primary); letter-spacing: .2px; margin: 0 0 10px; }
+  h2 { font-size: 38px; line-height: 1.18; letter-spacing: -1px; margin: 0 0 14px; font-weight: 700; }
+  .sub { color: var(--ink-muted); font-size: 18px; margin: 0 0 40px; max-width: 40em; }
+  .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 26px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  h3 { font-size: 22px; line-height: 1.3; letter-spacing: -.3px; margin: 0 0 8px; }
+  .muted { color: var(--ink-muted); }
+
+  /* 문제 */
+  .pain .icon { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; margin-bottom: 16px; }
+  .pain q { display: block; font-size: 20px; font-weight: 700; letter-spacing: -.3px; margin-bottom: 8px; quotes: "“" "”"; }
+  .solution { margin-top: 18px; background: #fff; border: 1px solid var(--hairline); border-left: 4px solid var(--primary); border-radius: var(--r-lg); padding: 20px 24px; font-size: 18px; }
+
+  /* 로드맵 */
+  .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+  .step { position: relative; background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; }
+  .step .band { height: 8px; }
+  .step .body { padding: 22px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+  .step .num { font-size: 13px; font-weight: 600; color: var(--ink-faint); margin-bottom: 6px; }
+  .step .term { margin-top: auto; padding-top: 16px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .step .term span { display: inline-block; background: var(--canvas-soft); border-radius: 9999px; padding: 4px 12px; }
+  .step ul { padding-left: 18px; margin: 8px 0 0; color: var(--ink-muted); font-size: 16px; }
+  .step li { margin: 3px 0; }
+
+  /* 대상 */
+  .who { display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center; }
+  .who img { border-radius: var(--r-xl); aspect-ratio: 5/4; object-fit: cover; width: 100%; }
+  .info { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .info li { background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-md); padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .info .k { flex: 0 0 76px; font-size: 14px; font-weight: 600; color: var(--primary); padding-top: 2px; }
+
+  /* 사례 */
+  .case .tag { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 9999px; padding: 4px 10px; background: var(--canvas-soft); color: var(--ink-2); margin-bottom: 14px; }
+  .case p { margin: 0 0 6px; font-size: 16px; }
+  .case .src { font-size: 14px; margin-top: 14px; }
+
+  /* 기대효과 */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 24px; }
+  .kpi strong { display: block; font-size: 40px; letter-spacing: -1.2px; line-height: 1.1; color: var(--ink); }
+  .kpi .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .effects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .effects .card h3 { font-size: 19px; }
+  .effects .card p { margin: 0; color: var(--ink-muted); font-size: 16px; }
+
+  /* 신청 폼 */
+  .apply-box { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: start; }
+  .apply-side img { border-radius: var(--r-xl); aspect-ratio: 4/3; object-fit: cover; width: 100%; margin-top: 24px; }
+  form.card { padding: 30px; box-shadow: var(--shadow-1); }
+  .field { margin-bottom: 18px; }
+  .field label, .field legend { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink-2); }
+  .field .req { color: var(--orange); }
+  input[type=text], input[type=tel], select, textarea {
+    width: 100%; font: inherit; font-size: 17px; color: var(--ink); background: #fff;
+    border: 1px solid var(--field); border-radius: var(--r-xs); padding: 11px 12px; min-height: 48px;
+  }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 0; border-color: var(--primary); }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; }
+  .choice span { display: flex; flex-direction: column; justify-content: center; min-height: 64px; border: 1px solid var(--field); border-radius: var(--r-md); padding: 10px 12px; cursor: pointer; font-size: 16px; font-weight: 600; background: #fff; }
+  .choice span small { font-weight: 400; color: var(--ink-muted); font-size: 13px; }
+  .choice input:checked + span { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); background: #f2f8fe; }
+  .choice input:focus-visible + span { outline: 2px solid var(--primary); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: var(--ink-2); margin-bottom: 10px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--primary); flex: 0 0 auto; }
+  .privacy { font-size: 13px; color: var(--ink-muted); background: var(--canvas-soft); border-radius: var(--r-md); padding: 10px 12px; margin: 0 0 16px; }
+  form .btn { width: 100%; }
+  .msg { margin-top: 14px; border-radius: var(--r-md); padding: 12px 14px; font-size: 16px; display: none; }
+  .msg.ok { display: block; background: #eaf7ee; color: #0e6b26; }
+  .msg.err { display: block; background: #fdf0e8; color: #793400; }
+  .msg.info { display: block; background: #eef4fb; color: #1d3f73; }
+
+  /* 푸터 */
+  footer { background: var(--canvas-soft); border-top: 1px solid var(--hairline); padding: 40px 0 48px; color: var(--ink-2); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer a { color: var(--ink-2); }
+  footer .credit { color: var(--ink-muted); font-size: 13px; max-width: 560px; }
+
+  /* 태블릿 */
+  @media (max-width: 960px) {
+    .hero .wrap, .who, .apply-box { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 40px; letter-spacing: -1px; }
+    .roadmap { grid-template-columns: 1fr 1fr; }
+    .grid-3, .kpis { grid-template-columns: 1fr 1fr; }
+    .hero-chip { left: 12px; }
+  }
+  /* 휴대폰 */
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 18px; }
+    .burger { display: block; }
+    .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; padding: 8px 18px 16px; border-bottom: 1px solid var(--hairline); }
+    .menu.open { display: flex; }
+    .menu a { padding: 14px 8px; font-size: 17px; }
+    .menu .cta { margin: 8px 0 0; text-align: center; padding: 14px; }
+    .hero { padding: 44px 0 52px; }
+    .hero h1 { font-size: 32px; letter-spacing: -.8px; }
+    .hero p.lead { font-size: 17px; }
+    .btns .btn { flex: 1 1 100%; }
+    section { padding: 60px 0; }
+    h2 { font-size: 28px; letter-spacing: -.6px; }
+    .sub { font-size: 17px; margin-bottom: 28px; }
+    .roadmap, .grid-3, .grid-2, .kpis, .effects, .row { grid-template-columns: 1fr; }
+    .choices { grid-template-columns: 1fr; }
+    .choice span { min-height: 54px; }
+    form.card { padding: 22px 18px; }
+    .facts { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단 메뉴 -->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i>AI</i>연제구 AI 시민활동가</a>
+    <button class="burger" aria-label="메뉴 열기" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+    <nav class="menu" id="menu">
+      <a href="#why">왜 필요할까요</a>
+      <a href="#roadmap">과정 안내</a>
+      <a href="#who">모집 대상</a>
+      <a href="#cases">다른 지역 사례</a>
+      <a href="#effects">기대효과</a>
+      <a class="cta" href="#apply">수강 신청</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 히어로 -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge">2026 연제구 평생학습 · AI 활용역량</span>
+      <h1>배움이 끊기지 않게,<br>AI 기초 그다음까지</h1>
+      <p class="lead">AI 기초과정을 마친 연제구민을 위한 단계별 과정입니다. 중·고급 심화교육과 자격증을 거쳐, 학습동아리와 재능기부로 지역에 힘이 되는 <b>AI 시민활동가</b>가 되어 보세요.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#apply">수강 신청하기</a>
+        <a class="btn btn-secondary" href="#roadmap">과정 둘러보기</a>
+      </div>
+      <div class="facts">
+        <div><strong>20명</strong>기수당 정원</div>
+        <div><strong>연 2기</strong>운영</div>
+        <div><strong>12주</strong>중급 6주 + 고급 6주</div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1758686254545-2e8a33d39adb?fm=jpg&q=70&w=1400&auto=format&fit=crop" alt="노트북을 함께 보며 배우는 어르신 부부">
+      <div class="hero-chip"><b>15명+</b><span>연간 AI 자격증<br>취득 목표</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 왜 필요할까요 -->
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">왜 필요할까요</p>
+    <h2>기초과정을 마치고 나면,<br>배움이 거기서 멈춥니다</h2>
+    <p class="sub">지금의 AI 교육은 1회성 단기 기초강좌가 대부분이에요. 수료 후 이어서 배울 과정도, 배운 것을 나눌 자리도 없습니다.</p>
+    <div class="grid-3 pain">
+      <div class="card">
+        <div class="icon" style="background:#e8f3fd">🎧</div>
+        <q>한 번 듣고 끝나요</q>
+        <p class="muted">짧은 강의 한 번으로는 실제 생활과 일에 쓰기 어렵습니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon" style="background:#f4ecfd">📶</div>
+        <q>수준이 안 맞아요</q>
+        <p class="muted">기초를 마친 분이 갈 다음 단계 과정이 없어 중도에 그만두게 됩니다.</p>
+      </div>
+      <div class="card">
+        <div class="icon" style="background:#e6f5f4">🤝</div>
+        <q>나눌 자리가 없어요</q>
+        <p class="muted">함께 공부할 모임도, 배운 것을 이웃에게 나눌 기회도 없습니다.</p>
+      </div>
+    </div>
+    <div class="solution"><b>그래서</b> — 기초 → 중급 → 고급(자격증) → 동아리·재능기부로 이어지는 <b>단계별 로드맵</b>을 만들었습니다.</div>
+  </div>
+</section>
+
+<!-- 과정 안내 -->
+<section id="roadmap" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow">과정 안내</p>
+    <h2>4단계 로드맵</h2>
+    <p class="sub">내 수준에 맞는 반에서 시작해, 자격증을 따고, 이웃을 돕는 활동가로 이어집니다.</p>
+    <div class="roadmap">
+      <div class="step">
+        <div class="band" style="background:var(--sky)"></div>
+        <div class="body">
+          <div class="num">STEP 1</div>
+          <h3>모집 · 수준 진단</h3>
+          <ul><li>AI 기초과정 수료생 <b>우선 접수</b></li><li>간단한 수준 진단 후 반 배정 안내</li></ul>
+          <div class="term"><span>개강 전</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="band" style="background:var(--teal)"></div>
+        <div class="body">
+          <div class="num">STEP 2</div>
+          <h3>중급과정 · 실무 중심</h3>
+          <ul><li>생성형 AI로 문서·보고서 작성</li><li>이미지·영상 만들기</li><li>생활·업무 자동화 실습</li></ul>
+          <div class="term"><span>6주</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="band" style="background:var(--purple)"></div>
+        <div class="body">
+          <div class="num">STEP 3</div>
+          <h3>고급과정 · 자격증 대비</h3>
+          <ul><li>AI 활용 자격증 대비 (예: AI 활용지도사 2급)</li><li>모의 실습과 강의 시연</li></ul>
+          <div class="term"><span>6주</span></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="band" style="background:var(--orange)"></div>
+        <div class="body">
+          <div class="num">STEP 4</div>
+          <h3>동아리 · 시민활동</h3>
+          <ul><li>수료생 <b>학습동아리</b> 결성 (평생학습관 인증 추진)</li><li>경로당·복지관 등 디지털 취약계층 <b>AI 재능기부</b></li></ul>
+          <div class="term"><span>수료 후 상시</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 모집 대상 -->
+<section id="who">
+  <div class="wrap who">
+    <img src="https://images.unsplash.com/photo-1758691030817-a6271a533c42?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="태블릿으로 공부하며 웃고 있는 어르신">
+    <div>
+      <p class="eyebrow">모집 대상</p>
+      <h2>이런 분을 기다립니다</h2>
+      <p class="sub" style="margin-bottom:24px">AI 기초를 배웠는데, 실제로 써 보고 자격증까지 도전하고 싶은 분이라면 누구나 환영해요.</p>
+      <ul class="info">
+        <li><span class="k">대상</span><span>2026년 연제구 평생학습관 등에서 <b>AI 기초과정을 수료한 구민</b></span></li>
+        <li><span class="k">정원</span><span>기수당 <b>20명</b>, 연 2기 운영 (연 40명)</span></li>
+        <li><span class="k">우선 접수</span><span>기초과정 수료생 우선, 수준별 반 안내</span></li>
+        <li><span class="k">목표</span><span>실무 활용 → 자격증 취득 → 학습동아리·재능기부</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 다른 지역 사례 -->
+<section id="cases" style="background:#fff">
+  <div class="wrap">
+    <p class="eyebrow">다른 지역 사례</p>
+    <h2>이미 다른 곳에서 효과를 보고 있어요</h2>
+    <p class="sub">기초 다음 단계와 나눔 활동을 이어 준 평생학습 사례입니다.</p>
+    <div class="grid-3">
+      <div class="card case">
+        <span class="tag">경기 동두천시</span>
+        <h3>기초 → 심화 → 자격</h3>
+        <p>기초과정 이수자를 위한 심화과정(10차시)과 활용지도사 2급 자격과정 운영.</p>
+        <p class="muted">자격 취득자는 경로당 등 <b>찾아가는 학습지원 활동가</b>로 활동.</p>
+        <p class="src"><a href="https://ggnews.co.kr/119608" target="_blank" rel="noopener">경기뉴스 (2026.7.6) ↗</a></p>
+      </div>
+      <div class="card case">
+        <span class="tag">서울 동대문구</span>
+        <h3>수료생이 만든 동아리</h3>
+        <p>디지털 문해교육 강사 양성과정 수료생이 동아리를 만들어 평생학습관 공식 인증.</p>
+        <p class="muted">재능나눔 봉사 → 서울시 <b>AI 평생학습 체험존</b> 운영기관 선정.</p>
+        <p class="src"><a href="https://www.sijung.co.kr/news/articleView.html?idxno=439475" target="_blank" rel="noopener">시정일보 (2026.10.21) ↗</a></p>
+      </div>
+      <div class="card case">
+        <span class="tag">전남 나주시</span>
+        <h3>배움이 나눔으로</h3>
+        <p>AI 활용 실버인지놀이지도사 과정 운영.</p>
+        <p class="muted">수료생이 노인복지관 등 <b>관내 9개 기관</b>에서 강사로 활동.</p>
+        <p class="src"><a href="https://www.jnilbo.com/news/articleView.html?idxno=90000084148" target="_blank" rel="noopener">전남일보 (2026.11.19) ↗</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 기대효과 -->
+<section id="effects">
+  <div class="wrap">
+    <p class="eyebrow">기대효과</p>
+    <h2>무엇이 달라지나요</h2>
+    <p class="sub">1회성 강의로 끝나지 않고, 분명한 목표가 생기면 배움이 이어집니다.</p>
+    <div class="kpis">
+      <div class="kpi"><strong>15명+</strong><span class="muted"><span class="dot" style="background:var(--green)"></span>연간 AI 자격증 취득</span></div>
+      <div class="kpi"><strong>1개+</strong><span class="muted"><span class="dot" style="background:var(--sky)"></span>수료생 학습동아리 결성</span></div>
+      <div class="kpi"><strong>지역 곳곳</strong><span class="muted"><span class="dot" style="background:var(--orange)"></span>재능기부 연계 기관 확대</span></div>
+    </div>
+    <div class="effects">
+      <div class="card"><h3>📈 배움의 지속</h3><p>자격증·동아리라는 목표가 생겨 이수율과 만족도가 높아집니다.</p></div>
+      <div class="card"><h3>💡 구민의 AI 실무역량</h3><p>실습 중심 단계별 교육으로 생활과 일에 바로 쓰는 힘이 생깁니다.</p></div>
+      <div class="card"><h3>🌱 자생적 학습 문화</h3><p>수료생이 스스로 모여 배우고 나누는 문화가 자리 잡습니다.</p></div>
+      <div class="card"><h3>🤝 디지털 격차 해소</h3><p>"AI 시민활동가"가 어르신 등 디지털 소외계층을 도와 연제구의 디지털 격차를 줄입니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 수강 신청 -->
+<section id="apply" style="background:#fff">
+  <div class="wrap apply-box">
+    <div class="apply-side">
+      <p class="eyebrow">수강 신청</p>
+      <h2>지금 신청하세요</h2>
+      <p class="sub" style="margin-bottom:0">신청서를 남겨 주시면 수준 진단과 반 배정 안내를 위해 연락드립니다. 기초과정 수료생은 우선 접수됩니다.</p>
+      <img src="https://images.unsplash.com/photo-1758612898592-5dbcdc693224?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="노트북 사용법을 함께 익히는 할아버지와 손자">
+    </div>
+
+    <form class="card" id="applyForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="name">이름 <span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required maxlength="30" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label for="phone">연락처 <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="numeric" required maxlength="13" placeholder="010-1234-5678">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="age_group">연령대</label>
+          <select id="age_group" name="age_group">
+            <option value="">선택해 주세요</option>
+            <option>20~30대</option><option>40대</option><option>50대</option><option>60대</option><option>70대 이상</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="basic">AI 기초과정 수료 여부 <span class="req">*</span></label>
+          <select id="basic" name="basic" required>
+            <option value="">선택해 주세요</option>
+            <option value="true">수료했어요</option>
+            <option value="false">아직 수료하지 않았어요</option>
+          </select>
+        </div>
+      </div>
+      <fieldset>
+        <legend>희망 과정 <span class="req">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="course" value="중급과정" required><span>중급과정<small>실무 중심 · 6주</small></span></label>
+          <label class="choice"><input type="radio" name="course" value="고급과정"><span>고급과정<small>자격증 대비 · 6주</small></span></label>
+          <label class="choice"><input type="radio" name="course" value="동아리·재능기부"><span>동아리·재능기부<small>수료생 활동</small></span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="motivation">하고 싶은 말 · 배우고 싶은 것</label>
+        <textarea id="motivation" name="motivation" maxlength="500" placeholder="예) 손주 영상을 직접 만들고 싶어요. 경로당 어르신들께 알려 드리고 싶어요."></textarea>
+      </div>
+      <label class="check"><input type="checkbox" id="volunteer" name="volunteer">수료 후 재능기부(디지털 취약계층 돕기) 활동에 관심 있어요</label>
+      <label class="check"><input type="checkbox" id="agree" name="agree" required>개인정보 수집·이용에 동의합니다 <span class="req">*</span></label>
+      <p class="privacy">수집 항목: 이름, 연락처, 연령대, 수료 여부, 희망 과정 · 이용 목적: 수강 안내 및 반 배정 · 보관 기간: 해당 연도 과정 종료 시까지</p>
+      <button class="btn btn-primary" type="submit" id="submitBtn">신청서 보내기</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>연제구 AI실무역량강화 및 시민활동가 양성과정</b><br>
+      기획 · 정상모 &nbsp;|&nbsp; 연제구 평생학습 개선 아이디어
+    </div>
+    <div class="credit">
+      사진: Unsplash (Unsplash License) —
+      <a href="https://unsplash.com/photos/elderly-couple-looking-at-a-laptop-together-3wqip2ZaPpI" target="_blank" rel="noopener">Vitaly Gariev</a>,
+      <a href="https://unsplash.com/photos/smiling-senior-man-using-a-tablet-computer-at-home-hKwZWTEbf7o" target="_blank" rel="noopener">Vitaly Gariev</a>,
+      <a href="https://unsplash.com/photos/grandfather-and-grandson-using-laptop-together-at-home-OSXjbEEsz6c" target="_blank" rel="noopener">Vitaly Gariev</a><br>
+      디자인 참고: getdesign.md Notion DESIGN.md
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ▼ Supabase 프로젝트 설정 (Supabase 대시보드 → Project Settings → API 에서 복사)
+  const SUPABASE_URL = 'YOUR_SUPABASE_URL';        // 예: https://abcdefgh.supabase.co
+  const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // anon public 키 (service_role 키는 절대 넣지 마세요)
+
+  const configured = !SUPABASE_URL.startsWith('YOUR_') && !SUPABASE_ANON_KEY.startsWith('YOUR_');
+  const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  function toggleMenu(btn) {
+    const menu = document.getElementById('menu');
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? '✕' : '☰';
+  }
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
+    const m = document.getElementById('menu');
+    if (m.classList.contains('open')) toggleMenu(document.querySelector('.burger'));
+  }));
+
+  // 연락처 자동 하이픈
+  const phone = document.getElementById('phone');
+  phone.addEventListener('input', () => {
+    const d = phone.value.replace(/\D/g, '').slice(0, 11);
+    phone.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}` : `${d.slice(0,3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`;
+  });
+
+  const form = document.getElementById('applyForm');
+  const msg = document.getElementById('msg');
+  const btn = document.getElementById('submitBtn');
+  function show(type, text) { msg.className = 'msg ' + type; msg.textContent = text; }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const data = {
+      name: (f.get('name') || '').trim(),
+      phone: (f.get('phone') || '').trim(),
+      age_group: f.get('age_group') || null,
+      completed_basic: f.get('basic') === 'true',
+      course: f.get('course'),
+      motivation: (f.get('motivation') || '').trim() || null,
+      volunteer_interest: !!f.get('volunteer'),
+      privacy_agreed: !!f.get('agree'),
+    };
+    if (!data.name) return show('err', '이름을 입력해 주세요.');
+    if (!/^01[0-9]-?\d{3,4}-?\d{4}$/.test(data.phone)) return show('err', '연락처를 010-1234-5678 형식으로 입력해 주세요.');
+    if (!f.get('basic')) return show('err', 'AI 기초과정 수료 여부를 선택해 주세요.');
+    if (!data.course) return show('err', '희망 과정을 선택해 주세요.');
+    if (!data.privacy_agreed) return show('err', '개인정보 수집·이용에 동의해 주세요.');
+
+    if (!db) {
+      return show('info', '미리보기 모드입니다. index.html 아래쪽의 SUPABASE_URL과 SUPABASE_ANON_KEY를 입력하면 신청서가 실제로 저장됩니다.');
+    }
+    btn.disabled = true; btn.textContent = '보내는 중...';
+    const { error } = await db.from('applications').insert(data);
+    btn.disabled = false; btn.textContent = '신청서 보내기';
+    if (error) { console.error(error); return show('err', '저장 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.'); }
+    form.reset();
+    show('ok', `${data.name}님, 신청이 접수되었습니다! 반 배정 안내를 위해 연락드릴게요.`);
+  });
+</script>
+</body>
+</html>
